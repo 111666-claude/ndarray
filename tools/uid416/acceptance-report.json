@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "elapsedSeconds": 2.78,
+  "checks": [
+    {
+      "name": "rust UID416 gate suite (tests/uid416_shape_text_gate.rs)",
+      "ok": true,
+      "detail": "all uid416_shape_text_gate tests passed"
+    },
+    {
+      "name": "build uid416_shape_text_cli example",
+      "ok": true,
+      "detail": "   Compiling ndarray v0.17.2 (/home/codex/feedback/uid416)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s"
+    },
+    {
+      "name": "CLI binary present",
+      "ok": true,
+      "detail": "target/debug/examples/uid416_shape_text_cli"
+    },
+    {
+      "name": "independent Python oracle matches fixed manifest",
+      "ok": true,
+      "detail": "41 cases consistent"
+    },
+    {
+      "name": "CLI fixed samples vs independent manifest (15 success / 26 error)",
+      "ok": true,
+      "detail": "all 41 CLI cases match"
+    },
+    {
+      "name": "lifecycle: deterministic errors and side-effect-free retry (6 sequences)",
+      "ok": true,
+      "detail": "bad->corrected->bad identical in fresh processes for all sequences"
+    },
+    {
+      "name": "every illegal sample locates axis + stable category (26 cases)",
+      "ok": true,
+      "detail": "all error expectations have axis index and code"
+    },
+    {
+      "name": "compatibility: existing dimension/ix0/ixdyn integration suites",
+      "ok": true,
+      "detail": "dimension + ix0 + ixdyn all passed"
+    },
+    {
+      "name": "compatibility: ndarray builds with --no-default-features (no_std)",
+      "ok": true,
+      "detail": "no_std/alloc build clean"
+    },
+    {
+      "name": "style: cargo fmt --all --check",
+      "ok": true,
+      "detail": "formatting clean"
+    }
+  ],
+  "cases": 41,
+  "successCases": 15,
+  "errorCases": 26,
+  "retrySequences": 6
+}

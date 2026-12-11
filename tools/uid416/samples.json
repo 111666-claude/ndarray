@@ -1,0 +1,70 @@
+{
+  "uid": 416,
+  "title": "strict shape-description text -> dynamic dimension",
+  "platform": "x86_64-unknown-linux-gnu",
+  "usize_bits": 64,
+  "grammar": {
+    "separator": ",",
+    "rank_zero_spellings": ["", "()", "[]"],
+    "zero_length_axis_spelling": "0",
+    "digits": "ASCII 0-9 only",
+    "default_leading_zeros": "rejected with code leading_zero",
+    "padding_whitespace": "allowed around tokens",
+    "wrappers": ["()", "[]"]
+  },
+  "cases": [
+    {"id": "zero_dimensional_empty", "category": "zero_dimension", "text": "", "expect": {"ok": true, "dims": []}},
+    {"id": "zero_dimensional_parens", "category": "zero_dimension", "text": "()", "expect": {"ok": true, "dims": []}},
+    {"id": "zero_dimensional_brackets", "category": "zero_dimension", "text": "[]", "expect": {"ok": true, "dims": []}},
+    {"id": "zero_length_axis_single", "category": "zero_length_axis", "text": "0", "expect": {"ok": true, "dims": [0]}},
+    {"id": "two_zero_length_axes", "category": "zero_length_axis", "text": "0,0", "expect": {"ok": true, "dims": [0, 0]}},
+    {"id": "zero_axis_in_middle", "category": "zero_length_axis", "text": "1,0,2", "expect": {"ok": true, "dims": [1, 0, 2]}},
+    {"id": "ordinary_2d", "category": "legal_2d", "text": "2,3", "expect": {"ok": true, "dims": [2, 3]}},
+    {"id": "ordinary_2d_spaced", "category": "legal_2d", "text": "2, 3", "expect": {"ok": true, "dims": [2, 3]}},
+    {"id": "ordinary_2d_paren_wrapped", "category": "legal_2d", "text": "(2, 3)", "expect": {"ok": true, "dims": [2, 3]}},
+    {"id": "ordinary_2d_bracket_wrapped", "category": "legal_2d", "text": "[2,3]", "expect": {"ok": true, "dims": [2, 3]}},
+    {"id": "padded_2d", "category": "legal_2d", "text": " 2 , 3 ", "expect": {"ok": true, "dims": [2, 3]}},
+    {"id": "rank_one", "category": "legal_list", "text": "1", "expect": {"ok": true, "dims": [1]}},
+    {"id": "rank_three", "category": "legal_list", "text": "10,20,30", "expect": {"ok": true, "dims": [10, 20, 30]}},
+    {"id": "rank_seven", "category": "legal_list", "text": "1,2,3,4,5,6,7", "expect": {"ok": true, "dims": [1, 2, 3, 4, 5, 6, 7]}},
+    {"id": "usize_max_legal_boundary", "category": "boundary", "text": "18446744073709551615", "expect": {"ok": true, "dims": [18446744073709551615]}},
+
+    {"id": "empty_axis_comma_only", "category": "empty_axis", "text": ",", "expect": {"ok": false, "code": "empty_axis", "axis": 0}},
+    {"id": "empty_axis_leading_comma", "category": "empty_axis", "text": ",2", "expect": {"ok": false, "code": "empty_axis", "axis": 0}},
+    {"id": "empty_axis_trailing_comma", "category": "empty_axis", "text": "2,", "expect": {"ok": false, "code": "empty_axis", "axis": 1}},
+    {"id": "empty_axis_double_comma", "category": "empty_axis", "text": "2,,3", "expect": {"ok": false, "code": "empty_axis", "axis": 1}},
+    {"id": "empty_axis_trailing_after_three", "category": "empty_axis", "text": "2,3,", "expect": {"ok": false, "code": "empty_axis", "axis": 2}},
+    {"id": "empty_axis_whitespace_token", "category": "empty_axis", "text": "2, ,3", "expect": {"ok": false, "code": "empty_axis", "axis": 1}},
+
+    {"id": "leading_zero_single", "category": "leading_zero", "text": "01", "expect": {"ok": false, "code": "leading_zero", "axis": 0}},
+    {"id": "leading_zero_double_zero", "category": "leading_zero", "text": "00", "expect": {"ok": false, "code": "leading_zero", "axis": 0}},
+    {"id": "leading_zero_seven", "category": "leading_zero", "text": "007", "expect": {"ok": false, "code": "leading_zero", "axis": 0}},
+    {"id": "leading_zero_second_axis", "category": "leading_zero", "text": "2,03", "expect": {"ok": false, "code": "leading_zero", "axis": 1}},
+    {"id": "leading_zero_middle_axis", "category": "leading_zero", "text": "1,00,3", "expect": {"ok": false, "code": "leading_zero", "axis": 1}},
+
+    {"id": "illegal_semicolon_between_2d", "category": "illegal_separator", "text": "2;3", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_semicolon_second_axis", "category": "illegal_separator", "text": "2,3;4", "expect": {"ok": false, "code": "invalid_character", "axis": 1}},
+    {"id": "illegal_colon", "category": "illegal_separator", "text": "2:3", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_x_separator", "category": "illegal_separator", "text": "2x3", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_unicode_multiplication", "category": "illegal_separator", "text": "2×3", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_pipe", "category": "illegal_separator", "text": "2|3", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_plus_sign", "category": "invalid_character", "text": "+2", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_minus_sign", "category": "invalid_character", "text": "-1", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_underscore", "category": "invalid_character", "text": "1_000", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "illegal_decimal_point", "category": "invalid_character", "text": "1.5", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "internal_whitespace_gap", "category": "invalid_character", "text": "1 2", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+    {"id": "non_ascii_digits", "category": "invalid_character", "text": "１２", "expect": {"ok": false, "code": "invalid_character", "axis": 0}},
+
+    {"id": "overflow_u64_max_plus_one", "category": "overflow", "text": "18446744073709551616", "expect": {"ok": false, "code": "integer_overflow", "axis": 0}},
+    {"id": "overflow_second_axis", "category": "overflow", "text": "1,18446744073709551616", "expect": {"ok": false, "code": "integer_overflow", "axis": 1}},
+    {"id": "overflow_huge_digit_run", "category": "overflow", "text": "999999999999999999999999999999999999999999", "expect": {"ok": false, "code": "integer_overflow", "axis": 0}}
+  ],
+  "retry_sequences": [
+    {"id": "semicolon_to_comma", "bad": "2;3", "bad_code": "invalid_character", "bad_axis": 0, "fixed": "2,3", "dims": [2, 3]},
+    {"id": "double_comma_fixed", "bad": "2,,3", "bad_code": "empty_axis", "bad_axis": 1, "fixed": "2,3", "dims": [2, 3]},
+    {"id": "leading_zero_fixed", "bad": "01", "bad_code": "leading_zero", "bad_axis": 0, "fixed": "1", "dims": [1]},
+    {"id": "second_leading_zero_fixed", "bad": "2,03", "bad_code": "leading_zero", "bad_axis": 1, "fixed": "2,3", "dims": [2, 3]},
+    {"id": "overflow_fixed_to_max", "bad": "18446744073709551616", "bad_code": "integer_overflow", "bad_axis": 0, "fixed": "18446744073709551615", "dims": [18446744073709551615]},
+    {"id": "trailing_comma_fixed_to_zero_axis", "bad": "2,", "bad_code": "empty_axis", "bad_axis": 1, "fixed": "2,0", "dims": [2, 0]}
+  ]
+}

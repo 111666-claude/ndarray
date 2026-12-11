@@ -169,6 +169,21 @@ pub use crate::linalg_traits::NdFloat;
 
 pub use crate::stacking::{concatenate, stack};
 
+pub use crate::shape_text::{
+    parse_dimension_list,
+    parse_dimension_list_with_options,
+    parse_shape,
+    parse_shape_as,
+    parse_shape_description,
+    parse_shape_lenient,
+    parse_shape_text,
+    parse_shape_with_options,
+    ShapeParseError,
+    ShapeParseErrorKind,
+    ShapeParseOptions,
+    ShapeTextParser,
+};
+
 pub use crate::impl_views::IndexLonger;
 pub use crate::math_cell::MathCell;
 pub use crate::shape_builder::{Shape, ShapeArg, ShapeBuilder, StrideShape};
@@ -218,6 +233,10 @@ mod numeric_util;
 mod order;
 mod partial;
 mod shape_builder;
+/// Strict parsing of runtime shape-description text into dynamic dimensions.
+pub mod shape_text;
+/// Compatibility path for the shape-description parser (`shape_parse`).
+pub mod shape_parse;
 #[macro_use]
 mod slice;
 mod split_at;
