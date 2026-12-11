@@ -163,6 +163,19 @@ use crate::iterators::Baseiter;
 use crate::iterators::{ElementsBase, ElementsBaseMut};
 
 pub use crate::arraytraits::AsArray;
+#[cfg(feature = "std")]
+pub use crate::chunked_write::CancelToken;
+pub use crate::chunked_write::{
+    write_chunked_transactional,
+    write_chunked_transactional_cancellable,
+    CancelAfterChunks,
+    CancelHook,
+    Chunk,
+    ChunkWriteError,
+    ChunkedWriteRequest,
+    NoCancel,
+    WriteReport,
+};
 pub use crate::linalg_traits::LinalgScalar;
 #[cfg(feature = "std")]
 pub use crate::linalg_traits::NdFloat;
@@ -222,6 +235,7 @@ mod shape_builder;
 mod slice;
 mod split_at;
 mod stacking;
+pub mod chunked_write;
 mod low_level_util;
 #[macro_use]
 mod zip;
