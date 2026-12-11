@@ -1,3 +1,15 @@
+Unreleased
+==========
+
+Added
+-----
+- Add `column_stack` function and `column_stack!` macro to stack 1-D arrays
+  and 2-D single-column matrices together as the columns of a 2-D array,
+  accepting mixed-rank inputs where `stack` and `concatenate` require equal
+  dimensionality. Inputs are fully validated before allocation, so empty
+  input, dimension and length-mismatch errors never produce a partially
+  filled result.
+
 Version 0.17.2 (2026-01-10)
 ===========================
 Version 0.17.2 is mainly a patch fix to bugs related to the new `ArrayRef` implementation.

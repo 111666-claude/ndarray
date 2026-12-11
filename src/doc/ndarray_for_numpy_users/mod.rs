@@ -536,7 +536,7 @@
 //! `a[:5, 2] = b` | [`a.slice_mut(s![..5, 2]).assign(&b)`][.assign()] | copy the data from array `b` into part of array `a`
 //! `np.concatenate((a,b), axis=1)` | [`concatenate![Axis(1), a, b]`][concatenate!] or [`concatenate(Axis(1), &[a.view(), b.view()])`][concatenate()] | concatenate arrays `a` and `b` along axis 1
 //! `np.stack((a,b), axis=1)` | [`stack![Axis(1), a, b]`][stack!] or [`stack(Axis(1), vec![a.view(), b.view()])`][stack()] | stack arrays `a` and `b` along axis 1
-//! `np.column_stack((a,b))` or `np.c_[a,b]` | [`stack![Axis(1), a, b]`][stack!] or [`stack(Axis(1), &[a.view(), b.view()])`][stack()] | stack 1-D arrays `a` and `b` as columns into a 2-D array
+//! `np.column_stack((a,b))` or `np.c_[a,b]` | [`column_stack![a, b]`][column_stack!] or [`column_stack(&[a.view().into_dyn(), b.view().into_dyn()])`][column_stack()] | stack 1-D arrays `a` and `b` as columns into a 2-D array; also accepts 2-D single-column matrices mixed with 1-D arrays
 //! `a[:,np.newaxis]` or `np.expand_dims(a, axis=1)` | [`a.slice(s![.., NewAxis])`][.slice()] or [`a.insert_axis(Axis(1))`][.insert_axis()] | create an view of 1-D array `a`, inserting a new axis 1
 //! `a.transpose()` or `a.T` | [`a.t()`][.t()] or [`a.reversed_axes()`][.reversed_axes()] | transpose of array `a` (view for `.t()` or by-move for `.reversed_axes()`)
 //! `np.diag(a)` | [`a.diag()`][.diag()] | view the diagonal of `a`
@@ -679,6 +679,8 @@
 //! [.column_mut()]: ArrayRef::column_mut
 //! [concatenate()]: crate::concatenate()
 //! [concatenate!]: crate::concatenate!
+//! [column_stack()]: crate::column_stack()
+//! [column_stack!]: crate::column_stack!
 //! [stack!]: crate::stack!
 //! [::default()]: ArrayBase::default
 //! [.diag()]: ArrayRef::diag

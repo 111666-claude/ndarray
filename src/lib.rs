@@ -167,7 +167,7 @@ pub use crate::linalg_traits::LinalgScalar;
 #[cfg(feature = "std")]
 pub use crate::linalg_traits::NdFloat;
 
-pub use crate::stacking::{concatenate, stack};
+pub use crate::stacking::{column_stack, concatenate, stack};
 
 pub use crate::impl_views::IndexLonger;
 pub use crate::math_cell::MathCell;
