@@ -1,3 +1,16 @@
+Unreleased
+==========
+
+Added
+-----
+- Add `tri_batch`, a transactional batch driver for `triu`/`tril` over several
+  views. Every job is validated before any computation and all results are
+  staged privately, so a rank violation or a `CancelToken` cancellation rejects
+  the whole batch without ever exposing a partially computed prefix; a retry
+  reruns the complete batch. Successful outputs are element-wise equal to the
+  single-view `triu`/`tril` results regardless of layout (C-order, F-order,
+  transposed or inserted-axis views).
+
 Version 0.17.2 (2026-01-10)
 ===========================
 Version 0.17.2 is mainly a patch fix to bugs related to the new `ArrayRef` implementation.

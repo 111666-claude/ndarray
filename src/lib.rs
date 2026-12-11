@@ -1883,3 +1883,15 @@ pub(crate) fn is_aligned<T>(ptr: *const T) -> bool
 
 // Triangular constructors
 mod tri;
+mod tri_batch;
+
+pub use crate::tri_batch::{
+    lower_job,
+    tri_batch,
+    upper_job,
+    CancelToken,
+    TriBatchError,
+    TriBatchErrorKind,
+    TriJob,
+    TriKind,
+};
