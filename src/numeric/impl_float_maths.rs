@@ -77,6 +77,19 @@ where
         /// Return `true` if any element is infinity.
         fn is_any_infinite
     }
+    boolean_ops! {
+        /// If the number is finite (neither `NaN` nor infinity), then `true` is
+        /// returned for each element.
+        fn is_finite
+        /// Return `true` if all elements are finite (neither `NaN` nor infinity).
+        ///
+        /// An empty array is considered all finite (vacuously true).
+        fn is_all_finite
+        /// Return `true` if any element is finite (neither `NaN` nor infinity).
+        ///
+        /// Returns `false` for an empty array.
+        fn is_any_finite
+    }
     unary_ops! {
         /// The largest integer less than or equal to each element.
         fn floor
